@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fueling Our Future: A Student-Led Breakfast Solution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Noto Serif', serif;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#118AB2',
+                        'text-dark': '#073B4C',
+                        'accent-red': '#FF6B6B',
+                        'accent-yellow': '#FFD166',
+                        'accent-green': '#06D6A0',
+                        'light-bg': '#F7F7F7',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light-bg text-text-dark">
+
+    <header class="bg-primary-blue text-white p-8 md:p-12 text-center shadow-lg">
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-2">Fueling Our Future: A Student-Led Breakfast Solution</h1>
+        <p class="text-lg md:text-xl font-light">Developing an Innovative, Eco-Friendly Breakfast to Help Thai Students Succeed</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="experiment" class="my-12">
+            <h2 class="text-3xl font-bold text-center text-text-dark mb-8">How We Found Our Winning Breakfast</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center transition-transform transform hover:scale-105">
+                    <div class="flex-shrink-0 w-20 h-20 rounded-full bg-accent-yellow flex items-center justify-center mb-4 shadow-inner">
+                        <span class="text-5xl" role="img" aria-label="Survey">📋</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Surveyed Students</h3>
+                    <p class="text-gray-600">We started by surveying 40 Grade 8 students to understand <strong>why</strong> they skip breakfast. (Objective 1)</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center transition-transform transform hover:scale-105">
+                    <div class="flex-shrink-0 w-20 h-20 rounded-full bg-accent-green flex items-center justify-center mb-4 shadow-inner">
+                        <span class="text-5xl" role="img" aria-label="Mixing Bowls">🥣</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Developed 3 Prototypes</h3>
+                    <p class="text-gray-600">We created three unique, nutritious breakfast powders (A, B, C) using local ingredients like purple yam and sesame. (Objective 2)</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center transition-transform transform hover:scale-105">
+                    <div class="flex-shrink-0 w-20 h-20 rounded-full bg-accent-red flex items-center justify-center mb-4 shadow-inner">
+                        <span class="text-5xl" role="img" aria-label="Scorecard">⭐</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Held a Blind Taste Test</h3>
+                    <p class="text-gray-600">All 40 students rated the three prototypes on a 9-Point Hedonic Scale for taste, aroma, texture, and appearance. (Objective 3)</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center transition-transform transform hover:scale-105">
+                    <div class="flex-shrink-0 w-20 h-20 rounded-full bg-primary-blue flex items-center justify-center mb-4 shadow-inner">
+                        <span class="text-5xl" role="img" aria-label="Recycle">♻️</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Tested Eco-Packaging</h3>
+                    <p class="text-gray-600">We also had students rank three different biodegradable packaging designs to find the most appealing and convenient option. (Objective 5)</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="results" class="my-12">
+            <h2 class="text-3xl font-bold text-center text-text-dark mb-8">Our Key Findings</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col justify-center items-center text-center">
+                    <h3 class="text-2xl font-semibold text-text-dark mb-4">1. The Problem: Why Skip Breakfast?</h3>
+                    <div class="text-8xl font-extrabold text-accent-red mb-4">45%</div>
+                    <p class="text-lg text-gray-700">Of students who skip breakfast, 45% said the #1 reason was:</p>
+                    <p class="text-xl font-semibold text-accent-red">"No Time in the Morning."</p>
+                    <p class="text-gray-600 mt-4"><strong>Conclusion:</strong> This supports our hypothesis (H1) that time constraints are the main barrier.</p>
+                </div>
+
+                <div class="md:col-span-2 lg:col-span-2 bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-2xl font-semibold text-text-dark text-center mb-4">2. The Taste Test: And the Winner Is...</h3>
+                    <div class="w-full max-w-3xl mx-auto h-80 md:h-96 relative">
+                        <canvas id="tasteTestChart"></canvas>
+                    </div>
+                    <p class="text-center mt-4 text-sm text-gray-500">Mean "Overall Acceptability" Score (out of 9)</p>
+                    <p class="text-gray-600 mt-4 text-center"><strong>Conclusion:</strong> Prototype C was the clear winner, achieving a score of <strong>7.9/9.0</strong> ("Like Moderately to Very Much"). This <strong>supports our hypothesis (H3)</strong>.</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col justify-center items-center text-center">
+                    <h3 class="text-2xl font-semibold text-text-dark mb-4">3. The Nutrition: Healthy & Balanced</h3>
+                    <p class="text-gray-600 mb-6">Our winning prototype (C) provides a great start to the day:</p>
+                    <div class="flex justify-around w-full text-center">
+                        <div>
+                            <span class="text-5xl" role="img" aria-label="Calories">🔥</span>
+                            <p class="text-2xl font-bold text-primary-blue">320</p>
+                            <p class="text-gray-600">Kcal</p>
+                        </div>
+                        <div>
+                            <span class="text-5xl" role="img" aria-label="Protein">💪</span>
+                            <p class="text-2xl font-bold text-primary-blue">12g</p>
+                            <p class="text-gray-600">Protein</p>
+                        </div>
+                        <div>
+                            <span class="text-5xl" role="img" aria-label="Fiber">🌾</span>
+                            <p class="text-2xl font-bold text-primary-blue">6g</p>
+                            <p class="text-gray-600">Fiber</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col justify-center items-center text-center">
+                    <h3 class="text-2xl font-semibold text-text-dark mb-4">4. The Packaging: Sustainable & Approved</h3>
+                    <span class="text-8xl text-accent-yellow" role="img" aria-label="Ribbon">🥇</span>
+                    <p class="text-lg text-gray-700 mt-4"><strong>Design 2 (The Bagasse Cup)</strong> was the winner, ranked #1 by <strong>55%</strong> of students for its convenience and eco-friendly design.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col justify-center items-center text-center">
+                    <h3 class="text-2xl font-semibold text-text-dark mb-4">5. The Impact: Would Students Use It?</h3>
+                    <div class="text-8xl font-extrabold text-accent-green mb-4">82%</div>
+                    <p class="text-lg text-gray-700"><strong>82%</strong> of students agreed that a product like our prototype would <strong>help them skip breakfast less often.</strong></p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="discussion" class="my-12">
+            <h2 class="text-3xl font-bold text-center text-text-dark mb-8">A Real-World Solution for Our School</h2>
+            <div class="bg-white rounded-xl shadow-lg p-8 md:p-12">
+                <h3 class="text-2xl font-semibold text-text-dark mb-4">Our Conclusion</h3>
+                <p class="text-lg text-gray-700 mb-6">Our project successfully developed and validated a breakfast meal replacement that is <strong>nutritious</strong>, <strong>sustainable</strong>, and <strong>highly accepted by students</strong>. We proved that by focusing on student preferences (taste, texture, and eco-packaging), it's possible to create a product that can solve a real problem.</p>
+                
+                <hr class="my-8">
+
+                <h3 class="text-2xl font-semibold text-text-dark mb-6">Project Impact</h3>
+                <ul class="list-none space-y-6">
+                    <li class="flex items-start">
+                        <span class="text-3xl mr-4" role="img" aria-label="Student">🎓</span>
+                        <div>
+                            <strong class="text-primary-blue">For Students:</strong> A quick, healthy, and tasty option to improve focus and academic performance.
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-3xl mr-4" role="img" aria-label="Environment">🌍</span>
+                        <div>
+                            <strong class="text-accent-green">For the Environment:</strong> A model for using local ingredients and reducing plastic waste with biodegradable packaging.
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-3xl mr-4" role="img" aria-label="Safety">🛡️</span>
+                        <div>
+                            <strong class="text-accent-red">Safety First:</strong> We also developed a simulated safety protocol for testing novel ingredients (like water hyacinth) to ensure any future products are safe for consumption. (Objective 4)
+                        </div>
+                    </li>
+                </ul>
+
+                <p class="text-xl font-semibold text-primary-blue mt-10 text-center p-6 bg-blue-50 rounded-lg">
+                    This student-led project provides a scalable, eco-friendly model that can genuinely improve the health and well-being of students at our school and beyond.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 bg-text-dark text-gray-400 mt-12">
+        <p>An Infographic Representation of the Grade 8 Science Project by Chalermkwansatree School.</p>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            Chart.defaults.font.family = "'Noto Serif', serif";
+            const ctx = document.getElementById('tasteTestChart').getContext('2d');
+            
+            const chartData = {
+                labels: ['Prototype A (Energy)', 'Prototype B (Balanced)', ['Prototype C', '(Flavor-Forward)']],
+                datasets: [{
+                    label: 'Overall Acceptability Score',
+                    data: [5.8, 6.9, 7.9],
+                    backgroundColor: [
+                        '#FFD166',
+                        '#118AB2',
+                        '#06D6A0'
+                    ],
+                    borderColor: [
+                        '#E8B744',
+                        '#0D6F8E',
+                        '#04A47A'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 8,
+                }]
+            };
+
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 9,
+                        title: {
+                            display: true,
+                            text: 'Score (out of 9)',
+                            font: {
+                                size: 14,
+                                weight: '600',
+                            },
+                            color: '#073B4C'
+                        },
+                        grid: {
+                            drawOnChartArea: false,
+                        },
+                        ticks: {
+                            color: '#073B4C',
+                            font: {
+                                weight: '600',
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false,
+                        },
+                        ticks: {
+                            color: '#073B4C',
+                            font: {
+                                weight: '600',
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: '#073B4C',
+                        titleFont: {
+                            size: 16,
+                            weight: 'bold',
+                        },
+                        bodyFont: {
+                            size: 14,
+                        },
+                        padding: 12,
+                        cornerRadius: 8,
+                        displayColors: false,
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            },
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y.toFixed(1) + ' / 9.0';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            };
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: chartData,
+                options: chartOptions
+            });
+        };
+    </script>
+
+</body>
+</html>
+
